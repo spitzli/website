@@ -2,7 +2,8 @@
 
 A React and Tailwind landing page built with vinext. The design follows the
 [Spitzli Cloud brand guide](https://www.figma.com/design/8XTLjRJsGG2KhIGbWvJiOa/Spitzli-Cloud--Copy-?node-id=3-2).
-The website saves its own early access waitlist in a dedicated PostgreSQL database.
+The website saves its own early access waitlist in a dedicated PostgreSQL database
+and verifies signups by email.
 
 ## Develop
 
@@ -12,8 +13,12 @@ database and the application login as a PostgreSQL administrator:
 ```sh
 createdb spitzli_website_dev
 psql -d spitzli_website_dev -v ON_ERROR_STOP=1 -c 'CREATE ROLE website_waitlist_ingest LOGIN'
+psql -d spitzli_website_dev -v ON_ERROR_STOP=1 -c 'CREATE ROLE website_waitlist_view LOGIN'
 psql -d spitzli_website_dev -c '\password website_waitlist_ingest'
+psql -d spitzli_website_dev -c '\password website_waitlist_view'
 psql -d spitzli_website_dev -v ON_ERROR_STOP=1 -f db/001_waitlist.sql
+psql -d spitzli_website_dev -v ON_ERROR_STOP=1 -f db/002_waitlist_confirmation.sql
+psql -d spitzli_website_dev -v ON_ERROR_STOP=1 -f db/003_email_consent_purposes.sql
 ```
 
 Set `DATABASE_URL` to the connection string for `website_waitlist_ingest`.
@@ -27,15 +32,19 @@ npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
 Use `npm run check`, `npm test` and `npm run build` to validate changes.
+Set `WAITLIST_TEST_DATABASE_URL` to the runtime role's connection string on a
+disposable database to exercise persistence and confirmation. For local mail
+delivery, set `WAITLIST_SMTP_HOST` and `WAITLIST_SMTP_PORT` to a test SMTP
+sink with authenticated STARTTLS and trust its test CA.
 
 ## Deploy
 
 Build the Dockerfile and deploy its digest as an HTTP application. The
 container runs as UID 65532, listens on `0.0.0.0:8080` and serves `GET /ready`.
-It can run with a read-only root filesystem. Readiness requires a configured
-`WEBSITE_ORIGIN`, a reachable database and the runtime role's INSERT privilege
-on `public.waitlist_entries`. Apply `db/001_waitlist.sql` as a database operator
-after provisioning the runtime role.
+It can run with a read-only root filesystem. Apply migrations 001–003 in order as
+the database owner after provisioning both roles. Public readiness checks the
+origin, mail configuration and permission to execute the signup, confirmation and withdrawal SQL functions.
+Readiness does not contact the SMTP relay.
 
 Set these runtime variables:
 
@@ -44,10 +53,40 @@ Set these runtime variables:
 - `DATABASE_URL` is the connection string for the dedicated website PostgreSQL
   database. Use TLS with full certificate and hostname verification in production
   (`sslmode=verify-full`). Provide the connection string as a runtime secret.
+- `WAITLIST_SMTP_USER`, `WAITLIST_SMTP_PASSWORD` and `WAITLIST_SMTP_FROM`
+  configure the dedicated turboSMTP account and verified sender. The default
+  relay is `pro.eu.turbo-smtp.com:587` with required STARTTLS. Disable click
+  tracking for these confirmation messages.
 
 The form sends JSON to same-origin `POST /api/waitlist` with `email`,
-`privacyAccepted: true`, and an empty `company` honeypot. The form confirms
-signup when the endpoint returns `202 {"accepted":true}`.
+`privacyAccepted` (the one-time waitlist notification), `newsletterAccepted`
+(product news), an empty `company` honeypot and `locale` (`de` or `en`).
+Either purpose can be selected on its own. A `202` prompts the visitor to
+check their inbox. The confirmation link lasts 24 hours and carries the
+selected purposes in the fragment. The page lists those purposes and posts
+only on a click. The database checks that the requested purposes match the
+email. A duplicate request within 15 minutes does not send another email.
+
+Migration 003 keeps independent consent records in
+`public.website_email_consents` and leaves older entries in their existing
+waitlist state. A newsletter-only request does not create a waitlist entry.
+Each purpose has a separate withdrawal link in the confirmation email. The
+withdrawal page posts only on a click, and a newsletter withdrawal leaves
+the waitlist untouched. The public runtime calls security-definer functions
+and has no direct access to either table.
+
+Migration 003 replaces the runtime function grants from migration 002.
+Use a release with a compatible schema for application rollback. Older
+unexpired DOI links still confirm only the waitlist purpose.
+
+## Private admin
+
+Run the same image separately behind the private operator gateway. Set
+`WAITLIST_ADMIN_DATABASE_URL` to the viewer role's verified TLS connection
+string and `WAITLIST_ADMIN_PASSWORD` to a random secret of at least 32
+characters. `WAITLIST_ADMIN_USER` defaults to `spitzli`. The HTTPS admin
+page at `/admin` shows pending and confirmed entries. Keep the public
+runtime's `DATABASE_URL` and SMTP credentials out of the admin deployment.
 
 The website selects a language from `Accept-Language` by default, with English
 as fallback. The language switcher lets visitors override or reset that preference.

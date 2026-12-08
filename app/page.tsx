@@ -69,7 +69,7 @@ export default async function Home() {
             <div className="waitlist grid gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-center">
               <div>
                 <h2>{t("Join the waitlist.", "Auf die Warteliste.")}</h2>
-                <p className="mt-4 max-w-md text-[var(--quiet)]">{t("Leave your email address to hear about early access to Spitzli Cloud.", "Hinterlasse deine E-Mail-Adresse, damit wir dich über den frühen Zugang zu Spitzli Cloud informieren können.")}</p>
+                <p className="mt-4 max-w-md text-[var(--quiet)]">{t("Choose a one-time early access notification, product news, or both.", "Wähle die einmalige Benachrichtigung zum frühen Zugang, Produktneuigkeiten oder beides.")}</p>
               </div>
               <WaitlistForm locale={locale} />
             </div>
@@ -82,7 +82,7 @@ export default async function Home() {
             </div>
             <div className="faq-items">
               <details><summary>{t("Who is early access for?", "Für wen ist der frühe Zugang gedacht?")}</summary><p>{t("Developers and small teams who want to try building and deploying their apps from a single workspace.", "Für Entwickler und kleine Teams, die ihre Apps in einem gemeinsamen Workspace bauen und bereitstellen möchten.")}</p></details>
-              <details><summary>{t("What happens after I join?", "Was passiert nach meiner Anmeldung?")}</summary><p>{t("We save your email address so we can contact you about early access.", "Wir speichern deine E-Mail-Adresse, um dich über den frühen Zugang zu informieren.")}</p></details>
+              <details><summary>{t("What happens after I join?", "Was passiert nach meiner Anmeldung?")}</summary><p>{t("We send one confirmation email for your choices. You can withdraw either consent using the links in that email.", "Wir senden dir eine Bestätigungs-E-Mail für deine Auswahl. Über die Links in dieser E-Mail kannst du beide Einwilligungen einzeln widerrufen.")}</p></details>
               <details><summary>{t("I already have an invitation. Where do I sign in?", "Ich habe schon eine Einladung. Wo melde ich mich an?")}</summary><p>{t("Open the ", "Öffne die ")}<a className="underlink" href="https://console.spitzli.cloud">Spitzli Cloud Console</a>{t(" to sign in.", ", um dich anzumelden.")}</p></details>
             </div>
           </section>
