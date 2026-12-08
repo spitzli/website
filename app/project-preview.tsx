@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import type { Locale } from "./locale";
 
-const views = {
+const views = { en: {
   Build: {
     title: "Build from GitHub",
     status: "Image published",
@@ -30,19 +31,48 @@ const views = {
       ["Protocol", "HTTPS"],
     ],
   },
-} as const;
+}, de: {
+  Build: {
+    title: "Build aus GitHub",
+    status: "Image veröffentlicht",
+    rows: [
+      ["Quelle", "studio / atlas-web"],
+      ["Commit", "84d19a2"],
+      ["Artefakt", "atlas-web@sha256:5ad3…"],
+    ],
+  },
+  Deploy: {
+    title: "Produktionsdeployment",
+    status: "Betriebsbereit",
+    rows: [
+      ["Artefakt", "atlas-web@sha256:5ad3…"],
+      ["Standort", "Frankfurt, DE"],
+      ["Bereitschaft", "2 / 2 Replikate"],
+    ],
+  },
+  Domain: {
+    title: "Eigene Domain",
+    status: "Verifiziert",
+    rows: [
+      ["Hostname", "atlas.example"],
+      ["Ziel", "atlas-web"],
+      ["Protokoll", "HTTPS"],
+    ],
+  },
+}} as const;
+const stages = ["Build", "Deploy", "Domain"] as const;
 
-export function ProjectPreview() {
-  const [active, setActive] = useState<keyof typeof views>("Deploy");
-  const { title, status, rows } = views[active];
+export function ProjectPreview({ locale }: { locale: Locale }) {
+  const [active, setActive] = useState<(typeof stages)[number]>("Deploy");
+  const { title, status, rows } = views[locale][active];
   return <figure className="project">
     <div className="project-top flex items-center justify-between gap-3">
       <span className="flex items-center gap-2"><img alt="" src="/brand/favicon.svg" width={23} height={23} /> Studio <span className="project-slash">/</span> Atlas</span>
-      <figcaption>Example project</figcaption>
+      <figcaption>{locale === "de" ? "Beispielprojekt" : "Example project"}</figcaption>
     </div>
     <div className="project-body">
-      <div className="project-tabs grid grid-cols-3" role="group" aria-label="Release stage">
-        {(Object.keys(views) as (keyof typeof views)[]).map(view =>
+      <div className="project-tabs grid grid-cols-3" role="group" aria-label={locale === "de" ? "Schritt im Release" : "Release stage"}>
+        {stages.map(view =>
           <button key={view} type="button" aria-pressed={active === view} onClick={() => setActive(view)}>{view}</button>
         )}
       </div>

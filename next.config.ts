@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/tos", destination: "/terms", permanent: true },
+      { source: "/impressum", destination: "/imprint", permanent: true },
+      { source: "/datenschutz", destination: "/privacy", permanent: true },
+      { source: "/agb", destination: "/terms", permanent: true },
+    ];
+  },
   async headers() {
     return [{
       source: "/:path*",

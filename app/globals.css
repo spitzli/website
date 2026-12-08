@@ -121,3 +121,8 @@ section[id] { scroll-margin-block-start: 2rem; }
   .workflow li:first-child { padding-left: 0; }
   .workflow li + li { border-top: 0; border-left: 1px solid #dfdfe5; }
 }
+.legal .subtle-label { color: var(--body-muted); margin-top: 2rem; }
+.legal .subtle-label + h1 { margin-top: .6rem; }
+.languages button { padding: .3rem .6rem; border: 1px solid currentColor; border-radius: .4rem; font-size: .82rem; }
+.languages button:hover { text-decoration: underline; }
+.footer .languages { color: var(--quiet); }

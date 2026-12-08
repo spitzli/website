@@ -19,6 +19,11 @@ It can run with a read-only root filesystem. Build output includes the static
 assets and server runtime.
 
 The waitlist section links to the existing public Console form by default.
+Set `WEBSITE_ORIGIN=https://spitzli.cloud` behind the production HTTPS proxy so
+language preference changes validate the browser's origin. The default language
+comes from `Accept-Language`, with English as fallback. A selection in the language
+switcher overrides the browser until reset.
+
 To enable the inline form, set both environment variables on the runtime:
 
 - `WEBSITE_ORIGIN` is the canonical public HTTPS origin, without a trailing slash.
