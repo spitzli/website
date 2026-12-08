@@ -84,7 +84,6 @@ export default async function Home() {
           <div className="faq-items">
             <details><summary>{t("Who is early access for?", "Für wen ist der frühe Zugang gedacht?")}</summary><p>{t("Developers and small teams who want to try building and deploying their apps from a single workspace.", "Für Entwickler und kleine Teams, die ihre Apps in einem gemeinsamen Workspace bauen und bereitstellen möchten.")}</p></details>
             <details><summary>{t("What happens after I join?", "Was passiert nach meiner Anmeldung?")}</summary><p>{t("We send one confirmation email for your choices. You can withdraw either consent using the links in that email.", "Wir senden dir eine Bestätigungs-E-Mail für deine Auswahl. Über die Links in dieser E-Mail kannst du beide Einwilligungen einzeln widerrufen.")}</p></details>
-            <details><summary>{t("I already have an invitation. Where do I sign in?", "Ich habe schon eine Einladung. Wo melde ich mich an?")}</summary><p>{t("Open the ", "Öffne die ")}<a className="underlink" href="https://console.spitzli.cloud">Spitzli Cloud Console</a>{t(" to sign in.", ", um dich anzumelden.")}</p></details>
           </div>
         </section>
       </main>
@@ -92,7 +91,6 @@ export default async function Home() {
         <div className="wrap footer flex flex-wrap items-center justify-between gap-6">
           <Brand locale={locale} />
           <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label={t("Footer navigation", "Fußnavigation")}>
-            <a href="https://console.spitzli.cloud">Console</a>
             <a href="/terms">{t("Terms", "AGB")}</a>
             <a href="/privacy">{t("Privacy", "Datenschutz")}</a>
             <a href="/imprint">{t("Legal notice", "Impressum")}</a>
