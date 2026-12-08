@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { getRequestLocale } from "./request-locale";
 import "./globals.css";
+
+export const viewport: Viewport = { themeColor: "#1a1a20", colorScheme: "dark" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const german = await getRequestLocale() === "de";

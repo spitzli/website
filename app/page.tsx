@@ -50,7 +50,7 @@ export default async function Home() {
           <ProjectPreview locale={locale} />
         </section>
 
-        <div className="paper">
+        <div className="platform-band">
           <section id="platform" className="wrap section">
             <div className="section-lead grid gap-5 md:grid-cols-[1.05fr_0.95fr] md:items-end">
               <h2>{t("From source", "Vom Quellcode")}<br className="hidden sm:inline" />{t(" to a live app.", " zur laufenden App.")}</h2>
@@ -64,39 +64,41 @@ export default async function Home() {
               </li>)}
             </ol>
           </section>
-
-          <section className="waitlist-outer wrap" id="waitlist">
-            <div className="waitlist grid gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-center">
-              <div>
-                <h2>{t("Join the waitlist.", "Auf die Warteliste.")}</h2>
-                <p className="mt-4 max-w-md text-[var(--quiet)]">{t("Choose a one-time early access notification, product news, or both.", "Wähle die einmalige Benachrichtigung zum frühen Zugang, Produktneuigkeiten oder beides.")}</p>
-              </div>
-              <WaitlistForm locale={locale} />
-            </div>
-          </section>
-
-          <section className="wrap section faq grid gap-8 md:grid-cols-[0.7fr_1fr]" id="faq">
-            <div>
-              <h2>{t("Questions?", "Noch Fragen?")}</h2>
-              <p className="mt-4">{t("Have a project in mind? ", "Hast du ein Projekt im Kopf? ")}<a className="underlink" href="mailto:info@spitzli.dev">{t("Talk to us", "Schreib uns")}</a>.</p>
-            </div>
-            <div className="faq-items">
-              <details><summary>{t("Who is early access for?", "Für wen ist der frühe Zugang gedacht?")}</summary><p>{t("Developers and small teams who want to try building and deploying their apps from a single workspace.", "Für Entwickler und kleine Teams, die ihre Apps in einem gemeinsamen Workspace bauen und bereitstellen möchten.")}</p></details>
-              <details><summary>{t("What happens after I join?", "Was passiert nach meiner Anmeldung?")}</summary><p>{t("We send one confirmation email for your choices. You can withdraw either consent using the links in that email.", "Wir senden dir eine Bestätigungs-E-Mail für deine Auswahl. Über die Links in dieser E-Mail kannst du beide Einwilligungen einzeln widerrufen.")}</p></details>
-              <details><summary>{t("I already have an invitation. Where do I sign in?", "Ich habe schon eine Einladung. Wo melde ich mich an?")}</summary><p>{t("Open the ", "Öffne die ")}<a className="underlink" href="https://console.spitzli.cloud">Spitzli Cloud Console</a>{t(" to sign in.", ", um dich anzumelden.")}</p></details>
-            </div>
-          </section>
         </div>
+
+        <section className="waitlist-outer wrap" id="waitlist">
+          <div className="waitlist grid gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-center">
+            <div>
+              <h2>{t("Join the waitlist.", "Auf die Warteliste.")}</h2>
+              <p className="mt-4 max-w-md text-[var(--quiet)]">{t("Choose a one-time early access notification, product news, or both.", "Wähle die einmalige Benachrichtigung zum frühen Zugang, Produktneuigkeiten oder beides.")}</p>
+            </div>
+            <WaitlistForm locale={locale} />
+          </div>
+        </section>
+
+        <section className="wrap section faq grid gap-8 md:grid-cols-[0.7fr_1fr]" id="faq">
+          <div>
+            <h2>{t("Questions?", "Noch Fragen?")}</h2>
+            <p className="mt-4">{t("Have a project in mind? ", "Hast du ein Projekt im Kopf? ")}<a className="underlink" href="mailto:info@spitzli.dev">{t("Talk to us", "Schreib uns")}</a>.</p>
+          </div>
+          <div className="faq-items">
+            <details><summary>{t("Who is early access for?", "Für wen ist der frühe Zugang gedacht?")}</summary><p>{t("Developers and small teams who want to try building and deploying their apps from a single workspace.", "Für Entwickler und kleine Teams, die ihre Apps in einem gemeinsamen Workspace bauen und bereitstellen möchten.")}</p></details>
+            <details><summary>{t("What happens after I join?", "Was passiert nach meiner Anmeldung?")}</summary><p>{t("We send one confirmation email for your choices. You can withdraw either consent using the links in that email.", "Wir senden dir eine Bestätigungs-E-Mail für deine Auswahl. Über die Links in dieser E-Mail kannst du beide Einwilligungen einzeln widerrufen.")}</p></details>
+            <details><summary>{t("I already have an invitation. Where do I sign in?", "Ich habe schon eine Einladung. Wo melde ich mich an?")}</summary><p>{t("Open the ", "Öffne die ")}<a className="underlink" href="https://console.spitzli.cloud">Spitzli Cloud Console</a>{t(" to sign in.", ", um dich anzumelden.")}</p></details>
+          </div>
+        </section>
       </main>
-      <footer className="wrap footer flex flex-wrap items-center justify-between gap-6">
-        <Brand locale={locale} />
-        <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label={t("Footer navigation", "Fußnavigation")}>
-          <a href="https://console.spitzli.cloud">Console</a>
-          <a href="/terms">{t("Terms", "AGB")}</a>
-          <a href="/privacy">{t("Privacy", "Datenschutz")}</a>
-          <a href="/imprint">{t("Legal notice", "Impressum")}</a>
-        </nav>
-        <LanguageSwitcher path="/" locale={locale} />
+      <footer className="site-footer">
+        <div className="wrap footer flex flex-wrap items-center justify-between gap-6">
+          <Brand locale={locale} />
+          <nav className="flex flex-wrap gap-x-6 gap-y-3" aria-label={t("Footer navigation", "Fußnavigation")}>
+            <a href="https://console.spitzli.cloud">Console</a>
+            <a href="/terms">{t("Terms", "AGB")}</a>
+            <a href="/privacy">{t("Privacy", "Datenschutz")}</a>
+            <a href="/imprint">{t("Legal notice", "Impressum")}</a>
+          </nav>
+          <LanguageSwitcher path="/" locale={locale} />
+        </div>
       </footer>
     </div>
   </>;
