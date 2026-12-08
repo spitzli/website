@@ -2,36 +2,52 @@
 
 A React and Tailwind landing page built with vinext. The design follows the
 [Spitzli Cloud brand guide](https://www.figma.com/design/8XTLjRJsGG2KhIGbWvJiOa/Spitzli-Cloud--Copy-?node-id=3-2).
-The launch site uses the existing Spitzli Cloud access request and operator
-review workflow.
+The website saves its own early access waitlist in a dedicated PostgreSQL database.
 
 ## Develop
 
-Use Node 24 and run `npm ci`, then `npm run dev`. Use `npm run check`,
-`npm test` and `npm run build` to validate changes. The test uses a local
-intake fixture.
+Use Node 24 and run `npm ci`. On a local PostgreSQL instance, create the
+database and the application login as a PostgreSQL administrator:
+
+```sh
+createdb spitzli_website_dev
+psql -d spitzli_website_dev -v ON_ERROR_STOP=1 -c 'CREATE ROLE website_waitlist_ingest LOGIN'
+psql -d spitzli_website_dev -c '\password website_waitlist_ingest'
+psql -d spitzli_website_dev -v ON_ERROR_STOP=1 -f db/001_waitlist.sql
+```
+
+Set `DATABASE_URL` to the connection string for `website_waitlist_ingest`.
+Replace `URL_ENCODED_PASSWORD` with the URL-encoded local password, then start
+the server and open the exact origin configured below.
+
+```sh
+export DATABASE_URL='postgresql://website_waitlist_ingest:URL_ENCODED_PASSWORD@127.0.0.1:5432/spitzli_website_dev'
+export WEBSITE_ORIGIN='http://127.0.0.1:5173'
+npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Use `npm run check`, `npm test` and `npm run build` to validate changes.
 
 ## Deploy
 
 Build the Dockerfile and deploy its digest as an HTTP application. The
 container runs as UID 65532, listens on `0.0.0.0:8080` and serves `GET /ready`.
-It can run with a read-only root filesystem. Build output includes the static
-assets and server runtime.
+It can run with a read-only root filesystem. Readiness requires a configured
+`WEBSITE_ORIGIN`, a reachable database and the runtime role's INSERT privilege
+on `public.waitlist_entries`. Apply `db/001_waitlist.sql` as a database operator
+after provisioning the runtime role.
 
-The waitlist section links to the existing public Console form by default.
-Set `WEBSITE_ORIGIN=https://spitzli.cloud` behind the production HTTPS proxy so
-language preference changes validate the browser's origin. The default language
-comes from `Accept-Language`, with English as fallback. A selection in the language
-switcher overrides the browser until reset.
+Set these runtime variables:
 
-To enable the inline form, set both environment variables on the runtime:
+- `WEBSITE_ORIGIN` is the canonical public HTTPS origin without a trailing slash.
+  Use `https://spitzli.cloud` in production.
+- `DATABASE_URL` is the connection string for the dedicated website PostgreSQL
+  database. Use TLS with full certificate and hostname verification in production
+  (`sslmode=verify-full`). Provide the connection string as a runtime secret.
 
-- `WEBSITE_ORIGIN` is the canonical public HTTPS origin, without a trailing slash.
-- `WAITLIST_ENDPOINT` is the approved Core intake URL, with HTTPS for production.
-  It must accept the website origin and a JSON object with `email` and
-  `privacyAccepted: true`, and return `202 {"accepted":true}` after storing the
-  request. The current public Console endpoint accepts its own origin.
+The form sends JSON to same-origin `POST /api/waitlist` with `email`,
+`privacyAccepted: true`, and an empty `company` honeypot. The form confirms
+signup when the endpoint returns `202 {"accepted":true}`.
 
-The website forwards only the intake fields and the validated website origin.
-Keep deduplication, persistence, limits and operator review in Core.
-The website logs a request ID, status and upstream request ID when available.
+The website selects a language from `Accept-Language` by default, with English
+as fallback. The language switcher lets visitors override or reset that preference.

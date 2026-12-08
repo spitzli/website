@@ -17,7 +17,7 @@ export function WaitlistForm({ locale }: { locale: Locale }) {
     setStatus("saving");
     setError("");
     const values = new FormData(event.currentTarget);
-    const unavailable = t("We couldn’t save your request. Try again in a moment.", "Deine Anfrage konnte nicht gespeichert werden. Versuch es gleich noch einmal.");
+    const unavailable = t("We couldn’t save your signup. Try again in a moment.", "Deine Anmeldung konnte nicht gespeichert werden. Versuch es gleich noch einmal.");
 
     try {
       const response = await fetch("/api/waitlist", {
@@ -34,7 +34,7 @@ export function WaitlistForm({ locale }: { locale: Locale }) {
         return;
       }
       if (response.status === 400) {
-        setError(t("Enter a valid email address and acknowledge the privacy notice.", "Gib eine gültige E-Mail-Adresse ein und bestätige den Datenschutzhinweis."));
+        setError(t("Enter a valid email address and confirm your signup.", "Gib eine gültige E-Mail-Adresse ein und bestätige deine Anmeldung."));
       } else if (response.status === 429) {
         setError(t("The waitlist is receiving a lot of requests. Try again later.", "Die Warteliste erhält gerade viele Anfragen. Versuch es später erneut."));
       } else {
@@ -51,11 +51,10 @@ export function WaitlistForm({ locale }: { locale: Locale }) {
   return <div className="form-frame">
     <div role="status" aria-live="polite">
       {status === "saved" && <div className="accepted">
-        <p className="text-xl font-semibold">{t("Your request is on the list.", "Deine Anfrage steht auf der Warteliste.")}</p>
-        <p className="mt-2 text-[var(--quiet)]">{t("We’ve saved it for review.", "Wir haben deine Anfrage zur Prüfung gespeichert.")}</p>
+        <p className="text-xl font-semibold">{t("You’re on the waitlist.", "Du stehst auf der Warteliste.")}</p>
       </div>}
     </div>
-    <noscript><p><a className="underlink" href="https://console.spitzli.cloud/waitlist">{t("Open the waitlist in the Console", "Warteliste in der Console öffnen")}</a>.</p></noscript>
+    <noscript><p>{t("Enable JavaScript to join the waitlist.", "Aktiviere JavaScript, um dich auf die Warteliste einzutragen.")}</p></noscript>
     {status !== "saved" && <form method="post" action="/api/waitlist" onSubmit={submit} aria-busy={status === "saving"}>
       <fieldset disabled={status === "saving"} className="grid gap-4">
         <label className="grid gap-2">{t("Work or personal email", "Geschäftliche oder private E-Mail-Adresse")}
@@ -64,11 +63,11 @@ export function WaitlistForm({ locale }: { locale: Locale }) {
         <label hidden aria-hidden="true">Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
         <label className="consent flex items-start gap-3">
           <input type="checkbox" name="privacy" required />
-          <span>{t("I’ve read the ", "Ich habe die ")}<a href="/privacy">{t("privacy notice", "Datenschutzhinweise")}</a>{t(" for my early access request.", " für meine Zugangsanfrage gelesen.")}</span>
+          <span>{t("I agree to be contacted by email about early access. ", "Ich bin einverstanden, dass Spitzli Cloud mich per E-Mail über den frühen Zugang informiert. ")}<a href="/privacy">{t("Privacy notice", "Datenschutzerklärung")}</a></span>
         </label>
         {error && <p role="alert" className="form-error">{error}</p>}
         <button className="button button-teal justify-between" type="submit">
-          {status === "saving" ? t("Saving request…", "Anfrage wird gespeichert…") : t("Join the waitlist", "Auf die Warteliste")} <span aria-hidden="true">↗</span>
+          {status === "saving" ? t("Saving…", "Wird gespeichert…") : t("Join the waitlist", "Auf die Warteliste")} <span aria-hidden="true">↗</span>
         </button>
       </fieldset>
     </form>}
