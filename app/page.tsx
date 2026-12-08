@@ -63,7 +63,7 @@ export default function Home() {
                 <h2>Get early access.</h2>
                 <p className="mt-4 max-w-md text-[var(--quiet)]">Tell us where to reach you. We review requests and invite teams as capacity opens up.</p>
               </div>
-              {process.env.WAITLIST_ENDPOINT ? <WaitlistForm /> : <div className="form-frame">
+              {process.env.WEBSITE_ORIGIN && process.env.WAITLIST_ENDPOINT ? <WaitlistForm /> : <div className="form-frame">
                 <p className="mb-4 text-[var(--quiet)]">Request access in the Spitzli Cloud Console.</p>
                 <a className="button button-teal justify-between" href="https://console.spitzli.cloud/waitlist">
                   Open the waitlist <span aria-hidden="true">↗</span>

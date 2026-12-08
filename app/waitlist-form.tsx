@@ -51,7 +51,8 @@ export function WaitlistForm() {
         <p className="mt-2 text-[var(--quiet)]">We’ve saved it for review.</p>
       </div>}
     </div>
-    {status !== "saved" && <form onSubmit={submit} aria-busy={status === "saving"}>
+    <noscript><p>Request early access in the <a className="underlink" href="https://console.spitzli.cloud/waitlist">Console</a>.</p></noscript>
+    {status !== "saved" && <form method="post" action="/api/waitlist" onSubmit={submit} aria-busy={status === "saving"}>
       <fieldset disabled={status === "saving"} className="grid gap-4">
         <label className="grid gap-2">Work or personal email
           <input type="email" name="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />

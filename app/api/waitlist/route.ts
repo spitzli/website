@@ -51,15 +51,14 @@ export async function POST(request: Request) {
     });
   }
 
-  const origin = process.env.WEBSITE_ORIGIN || new URL(request.url).origin;
+  const origin = process.env.WEBSITE_ORIGIN;
+  const endpoint = process.env.WAITLIST_ENDPOINT;
+  if (!origin || !endpoint) return reply(503);
   if (request.headers.get("origin") !== origin) return reply(403);
   const contentType = request.headers.get("content-type")?.split(";", 1)[0].trim();
   if (contentType !== "application/json") return reply(415);
   const input = await readInput(request);
   if (!input) return reply(400);
-
-  const endpoint = process.env.WAITLIST_ENDPOINT;
-  if (!endpoint) return reply(503);
 
   try {
     const upstream = await fetch(endpoint, {
