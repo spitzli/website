@@ -97,4 +97,5 @@ and read the admin view. Keep the public runtime's `DATABASE_URL` and SMTP
 credentials out of the admin deployment.
 
 The website selects a language from `Accept-Language` by default, with English
-as fallback. The language switcher lets visitors override or reset that preference.
+as fallback. The language switcher highlights the active language and lets visitors
+choose German or English.

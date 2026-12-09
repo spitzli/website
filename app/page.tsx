@@ -28,13 +28,16 @@ export default async function Home() {
   return <>
     <a className="skip" href="#content">{t("Skip to content", "Zum Inhalt springen")}</a>
     <div className="ink">
-      <header className="wrap header flex items-center justify-between gap-5">
+      <header className="wrap header flex items-center justify-between gap-4">
         <Brand locale={locale} />
-        <nav className="flex items-center gap-5 sm:gap-8" aria-label={t("Main navigation", "Hauptnavigation")}>
-          <a className="hidden sm:inline" href="#platform">{t("Platform", "Plattform")}</a>
-          <a className="hidden sm:inline" href="#faq">FAQ</a>
-          <a className="button button-outline" href="#waitlist">{t("Early access", "Früher Zugang")} <span aria-hidden="true">↗</span></a>
-        </nav>
+        <div className="flex items-center gap-4 md:gap-8">
+          <nav className="hidden items-center gap-4 sm:flex md:gap-8" aria-label={t("Main navigation", "Hauptnavigation")}>
+            <a href="#platform">{t("Platform", "Plattform")}</a>
+            <a href="#faq">FAQ</a>
+            <a className="button button-outline" href="#waitlist">{t("Early access", "Früher Zugang")} <span aria-hidden="true">↗</span></a>
+          </nav>
+          <LanguageSwitcher path="/" locale={locale} />
+        </div>
       </header>
       <main id="content">
         <section className="wrap hero grid items-center gap-12 lg:grid-cols-[1fr_1.08fr]">
@@ -95,7 +98,10 @@ export default async function Home() {
             <a href="/privacy">{t("Privacy", "Datenschutz")}</a>
             <a href="/imprint">{t("Legal notice", "Impressum")}</a>
           </nav>
-          <LanguageSwitcher path="/" locale={locale} />
+          <div className="footer-credits">
+            <p>© {new Date().getUTCFullYear()} Spitzli Development</p>
+            <p>{t("Designed by", "Design von")} <a className="underlink" href="https://www.wajrock.me/en">Thibaud Wajrock</a></p>
+          </div>
         </div>
       </footer>
     </div>

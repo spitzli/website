@@ -119,6 +119,7 @@ section[id] { scroll-margin-block-start: 2rem; }
 .faq-items details p { margin-top: .5rem; }
 .site-footer { background: var(--ink-deep); border-top: 1px solid var(--line); }
 .footer { min-height: 5.7rem; padding-block: 1.25rem; }
+.footer-credits { color: var(--quiet); font-size: .82rem; }
 .legal { width: min(100% - 2.5rem, 46rem); padding-block: 2.5rem 5rem; }
 .legal h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); margin-top: 2rem; }
 .legal h2 { font-size: 1.5rem; margin-top: 2rem; letter-spacing: -.04em; }
@@ -133,5 +134,8 @@ section[id] { scroll-margin-block-start: 2rem; }
 }
 .legal .subtle-label { color: var(--quiet); margin-top: 2rem; }
 .legal .subtle-label + h1 { margin-top: .6rem; }
-.languages button { min-height: 2.25rem; padding: .3rem .6rem; border: 1px solid var(--control-line); border-radius: .4rem; color: var(--quiet); font-size: .82rem; }
-.languages button:hover { border-color: var(--teal); background: var(--panel); color: var(--paper); }
+.languages { gap: .125rem; padding: .125rem; border: 1px solid var(--control-line); border-radius: .5rem; }
+.languages button { min-width: 2.25rem; min-height: 2.25rem; border-radius: .35rem; color: var(--quiet); font-size: .82rem; font-weight: 650; }
+.languages button:hover { background: var(--panel); color: var(--paper); }
+.languages button[aria-pressed="true"] { background: var(--panel); color: var(--teal-soft); }
+.languages button:focus-visible { outline-offset: -2px; }
