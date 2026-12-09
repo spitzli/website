@@ -6,7 +6,7 @@ export function hashWaitlistToken(token: string) {
   return createHash("sha256").update(token).digest("hex");
 }
 
-export async function readWaitlistJson(request: Request): Promise<Record<string, unknown> | null> {
+export async function readWaitlistBody(request: Request): Promise<string | null> {
   const reader = request.body?.getReader();
   if (!reader) return null;
 
@@ -23,13 +23,23 @@ export async function readWaitlistJson(request: Request): Promise<Record<string,
       buffer.set(value, length);
       length += value.byteLength;
     }
-    const input: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(buffer.subarray(0, length)));
+    return new TextDecoder("utf-8", { fatal: true }).decode(buffer.subarray(0, length));
+  } catch {
+    return null;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export async function readWaitlistJson(request: Request): Promise<Record<string, unknown> | null> {
+  try {
+    const body = await readWaitlistBody(request);
+    if (body === null) return null;
+    const input: unknown = JSON.parse(body);
     return input && typeof input === "object" && !Array.isArray(input)
       ? input as Record<string, unknown>
       : null;
   } catch {
     return null;
-  } finally {
-    reader.releaseLock();
   }
 }

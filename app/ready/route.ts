@@ -9,7 +9,7 @@ export async function GET() {
         SELECT has_function_privilege(
             to_regprocedure('public.request_website_email_confirmation(text,text,text,boolean,boolean,text,text)'), 'EXECUTE'
           ) AND has_function_privilege(
-            to_regprocedure('public.confirm_website_email_consent(text,text[])'), 'EXECUTE'
+            to_regprocedure('public.confirm_website_email_consent(text,text[],boolean)'), 'EXECUTE'
           ) AND has_function_privilege(
             to_regprocedure('public.withdraw_website_email_consent(text,text)'), 'EXECUTE'
           ) AS ready
@@ -17,9 +17,8 @@ export async function GET() {
       ready = rows[0]?.ready === true;
     } else if (!process.env.DATABASE_URL && (process.env.WAITLIST_ADMIN_PASSWORD?.length ?? 0) >= 32) {
       const { rows } = await waitlistAdminDatabase().query<{ ready: boolean | null }>(`
-        SELECT has_column_privilege(to_regclass('public.waitlist_entries'), 'email', 'SELECT')
-          AND has_column_privilege(to_regclass('public.waitlist_entries'), 'confirmed_at', 'SELECT')
-          AND has_column_privilege(to_regclass('public.waitlist_entries'), 'withdrawn_at', 'SELECT') AS ready
+        SELECT has_table_privilege(to_regclass('public.website_waitlist_admin_entries'), 'SELECT')
+          AND has_function_privilege(to_regprocedure('public.delete_website_waitlist_entry(text,text)'), 'EXECUTE') AS ready
       `);
       ready = rows[0]?.ready === true;
     }
